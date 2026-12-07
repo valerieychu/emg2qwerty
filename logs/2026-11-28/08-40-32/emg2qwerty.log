@@ -1,4 +1,4 @@
-[2026-11-28 08:40:32,568][__main__][INFO] - 
+[2026-11-28 08:40:32,568][__main__][INFO] -
 Config:
 user: single_user
 dataset:
@@ -135,4 +135,3 @@ callbacks:
   mode: ${monitor_mode}
   save_last: true
   verbose: true
-

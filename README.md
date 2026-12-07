@@ -1,10 +1,24 @@
-# C147/247 Final Project
+# UCLA ECE C147/247 Final Project
 ### Fall 2026
 
-## Our Work
+Valerie's Part: Mamba-2
+
+## Mamba-2 was made with:
 - `emg2qwerty/lightning.py` — the implementations of all custom models
 - `emg2qwerty/modules.py` — the implementations of all custom models
 - `config/model/custom_models.yaml` — the configurations of all custom models
+- `run_mamba_efficiency.py` — data efficiency experiment for bidirectional Mamba-2
+
+## How to read Mamba-2's results:
+- `results_bi_40` — max 40 epochs; greedy decoder; baseline bidirectional Mamba-2
+- `results_fwd_40` — max 40 epochs; greedy decoder; baseline forward-only Mamba-2 (from now on unless otherwise stated, based on the poor performance of forward-only Mamba-2, we only use bidirectional Mamba-2)
+- `results_aug` — max 40 epochs; greedy decoder; data augmentation/ablation (baseline, no jitter, no rotation, no SpecAugment, no augmentation, nfft128)
+- `results_aug_lm` — max 40 epochs; beam search decoder; data augmentation/ablation (baseline, no jitter, no rotation, no SpecAugment, no augmentation, nfft128)
+- `results_mamba_2_lm` — max 150 epochs; beam search decoder; comparing bidirectional Mamba-2, forward-only Mamba-2, and TDSConvCTCModule baseline
+- `efficiency_mamba` — data efficiency experiment for bidirectional Mamba-2; testing performance on 4 sessions (25% of training data) and 8 sessions (50% of training data), instead of the full 16 single-user training sessions
+- `results_nospec150_lm` — max 150 epochs; beam search decoder; no SpecAugment (last step to test all of the best-performing methods we've seen so far; results in validation CER of 12.61% test CER of 12.60%)
+- `best-ckpts` — not pushed to GitHub
+
 
 This course project is built upon the emg2qwerty work from Meta. The first section of this README provides some guidance for working with the repo and contains a running list of FAQs. **Note that the rest of the README is from the original repo and we encourage you to take a look at their work.**
 

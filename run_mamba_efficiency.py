@@ -32,27 +32,23 @@ def main():
         if (data_root / "89335547").is_dir():
             data_root = data_root / "89335547"
 
-    assert (repo / "emg2qwerty/train.py").is_file(), (
-        "Put this script in the main emg2qwerty folder."
-    )
-    assert (repo / "config/model/mamba_bi.yaml").is_file(), (
-        "Missing config/model/mamba_bi.yaml"
-    )
-    assert torch.cuda.is_available(), (
-        "This Mamba implementation requires a CUDA GPU."
-    )
+    assert (
+        repo / "emg2qwerty/train.py"
+    ).is_file(), "Put this script in the main emg2qwerty folder."
+    assert (
+        repo / "config/model/mamba_bi.yaml"
+    ).is_file(), "Missing config/model/mamba_bi.yaml"
+    assert torch.cuda.is_available(), "This Mamba implementation requires a CUDA GPU."
 
     # Read the original full-data split.
     config_dir = repo / "config/user"
-    original = yaml.safe_load(
-        (config_dir / "single_user.yaml").read_text()
-    )
+    original = yaml.safe_load((config_dir / "single_user.yaml").read_text())
 
     train_sessions = copy.deepcopy(original["dataset"]["train"])
 
-    assert len(train_sessions) == 16, (
-        "Expected 16 training sessions in single_user.yaml."
-    )
+    assert (
+        len(train_sessions) == 16
+    ), "Expected 16 training sessions in single_user.yaml."
 
     # Same subset selection used for CNN+LSTM.
     random.Random(1501).shuffle(train_sessions)
@@ -65,23 +61,15 @@ def main():
         # Check that every required recording exists.
         for split in ["train", "val", "test"]:
             for recording in config["dataset"][split]:
-                path = data_root / (
-                    recording["session"] + ".hdf5"
-                )
+                path = data_root / (recording["session"] + ".hdf5")
                 if not path.is_file():
-                    raise FileNotFoundError(
-                        f"Missing recording: {path}"
-                    )
+                    raise FileNotFoundError(f"Missing recording: {path}")
 
-        destination = (
-            config_dir / f"single_user_{count}.yaml"
-        )
+        destination = config_dir / f"single_user_{count}.yaml"
 
         # Preserve existing matching splits.
         if destination.exists():
-            existing = yaml.safe_load(
-                destination.read_text()
-            )
+            existing = yaml.safe_load(destination.read_text())
             if existing["dataset"] != config["dataset"]:
                 raise ValueError(
                     f"{destination} contains a different split. "
@@ -89,26 +77,18 @@ def main():
                 )
         else:
             destination.write_text(
-                "# @package _global_\n"
-                + yaml.safe_dump(config, sort_keys=False)
+                "# @package _global_\n" + yaml.safe_dump(config, sort_keys=False)
             )
 
         print(
-            f"Ready: {destination.name} "
-            f"with {count} training sessions",
+            f"Ready: {destination.name} " f"with {count} training sessions",
             flush=True,
         )
 
     # Run each requested experiment sequentially.
     for count in args.sessions:
-        timestamp = datetime.now().strftime(
-            "%Y%m%d_%H%M%S_%f"
-        )
-        run_dir = (
-            repo
-            / "logs"
-            / f"efficiency_mamba_{count}_{timestamp}"
-        )
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        run_dir = repo / "logs" / f"efficiency_mamba_{count}_{timestamp}"
         run_dir.mkdir(parents=True)
 
         command = [
@@ -150,6 +130,7 @@ def main():
                 text=True,
                 bufsize=1,
             ) as process:
+                assert process.stdout is not None
                 for line in process.stdout:
                     print(line, end="", flush=True)
                     log.write(line)
@@ -158,10 +139,7 @@ def main():
                 return_code = process.wait()
 
         if return_code != 0:
-            raise SystemExit(
-                f"Training failed. Check "
-                f"{run_dir / 'console.txt'}"
-            )
+            raise SystemExit(f"Training failed. Check " f"{run_dir / 'console.txt'}")
 
         print(
             f"\nFinished {count}-session experiment.",

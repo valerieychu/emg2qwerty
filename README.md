@@ -1,5 +1,5 @@
-# UCLA ECE C147/247 Final Project
-### Fall 2026
+# UCLA ECE 247A Final Project
+### Neural Networks and Deep Learning (Fall 2026)
 
 Valerie's Part: Mamba-2
 
@@ -14,15 +14,19 @@ Valerie's Part: Mamba-2
 - `results_fwd_40` — max 40 epochs; greedy decoder; baseline forward-only Mamba-2 (from now on unless otherwise stated, based on the poor performance of forward-only Mamba-2, we only use bidirectional Mamba-2)
 - `results_aug` — max 40 epochs; greedy decoder; data augmentation/ablation (baseline, no jitter, no rotation, no SpecAugment, no augmentation, nfft128)
 - `results_aug_lm` — max 40 epochs; beam search decoder; data augmentation/ablation (baseline, no jitter, no rotation, no SpecAugment, no augmentation, nfft128)
+- `results_mamba_2` — max 150 epochs; greedy decoder; comparing bidirectional Mamba-2, forward-only Mamba-2, and TDSConvCTCModule baseline
 - `results_mamba_2_lm` — max 150 epochs; beam search decoder; comparing bidirectional Mamba-2, forward-only Mamba-2, and TDSConvCTCModule baseline
 - `efficiency_mamba` — data efficiency experiment for bidirectional Mamba-2; testing performance on 4 sessions (25% of training data) and 8 sessions (50% of training data), instead of the full 16 single-user training sessions
 - `results_nospec150_lm` — max 150 epochs; beam search decoder; no SpecAugment (last step to test all of the best-performing methods we've seen so far; results in validation CER of 12.61% test CER of 12.60%)
 - `best-ckpts` — not pushed to GitHub
 
+Note: Everything below in the README is cloned from [the repo the course provided](https://github.com/Calvin-Pang/emg2qwerty).
+
+
+## Guiding Tips + FAQs
 
 This course project is built upon the emg2qwerty work from Meta. The first section of this README provides some guidance for working with the repo and contains a running list of FAQs. **Note that the rest of the README is from the original repo and we encourage you to take a look at their work.**
 
-## Guiding Tips + FAQs
 _Last updated 2/13/2025_
 - Read through the Project Guidelines to ensure that you have a clear understanding of what we expect
 - Familiarize yourself with the prediction task and get a high-level understanding of their base architecture (it would be beneficial to read about CTC loss)

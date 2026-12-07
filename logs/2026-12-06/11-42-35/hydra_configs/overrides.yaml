@@ -1,0 +1,7 @@
+- user=single_user
+- model=mamba_bi
+- transforms=no_specaug
+- seed=1501
+- train=False
+- checkpoint=/home/valerieychu/best_nospec150_1501.ckpt
+- decoder=ctc_beam

@@ -1,0 +1,4 @@
+- user=single_user
+- model=mamba_bi
+- transforms=no_rotation
+- trainer.max_epochs=40

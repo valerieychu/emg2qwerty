@@ -1,0 +1,6 @@
+- user=single_user
+- model=custom_models
+- trainer.accelerator=gpu
+- trainer.devices=1
+- train=False
+- checkpoint=/home/valerieychu/emg2qwerty/logs/2026-11-28/07-03-39/checkpoints/last.ckpt

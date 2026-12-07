@@ -1,0 +1,5 @@
+- user=single_user
+- model=mamba_bi
+- transforms=nfft128
+- module.in_features=1040
+- trainer.max_epochs=40

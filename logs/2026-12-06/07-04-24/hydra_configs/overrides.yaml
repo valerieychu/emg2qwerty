@@ -1,0 +1,6 @@
+- user=single_user
+- model=mamba_bi
+- transforms=no_rotation
+- train=False
+- checkpoint=/home/valerieychu/best_aug_no_rotation.ckpt
+- decoder=ctc_beam

@@ -1,0 +1,8 @@
+- user=single_user
+- model=mamba_bi
+- seed=1501
+- train=False
+- checkpoint=/home/valerieychu/best_mamba_bi_1501.ckpt
+- decoder=ctc_beam
+- trainer.accelerator=gpu
+- trainer.devices=1

@@ -1,0 +1,7 @@
+- user=single_user
+- model=mamba_bi
+- transforms=nfft128
+- module.in_features=1040
+- trainer.max_epochs=1
+- +trainer.limit_train_batches=2
+- +trainer.limit_val_batches=2

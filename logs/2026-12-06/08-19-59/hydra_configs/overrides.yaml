@@ -1,0 +1,7 @@
+- user=single_user
+- model=mamba_bi
+- transforms=nfft128
+- module.in_features=1040
+- train=False
+- checkpoint=/home/valerieychu/best_aug_nfft128.ckpt
+- decoder=ctc_beam

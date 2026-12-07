@@ -1,0 +1,6 @@
+- user=single_user
+- model=mamba_bi
+- seed=1502
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=40

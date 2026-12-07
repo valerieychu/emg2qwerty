@@ -43,7 +43,8 @@ dmypy.json
 .hypothesis
 
 # Logs and checkpoints
-logs/
+logs/**/*.ckpt
+*.ckpt
 lightning_logs/
 
 # Data

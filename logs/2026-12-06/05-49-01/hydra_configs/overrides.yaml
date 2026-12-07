@@ -1,0 +1,6 @@
+- user=single_user
+- model=mamba_bi
+- transforms=noaug
+- train=False
+- checkpoint=/home/valerieychu/best_aug_noaug.ckpt
+- decoder=ctc_beam

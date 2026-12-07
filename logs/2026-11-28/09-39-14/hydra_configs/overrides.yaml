@@ -1,0 +1,6 @@
+- user=single_user
+- model=tds_conv_ctc
+- seed=1501
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=150

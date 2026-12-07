@@ -1,0 +1,13 @@
+- user=single_user
+- model=custom_models
+- module.mlp_features=[192]
+- module.bidirectional=false
+- module.crop_left=124
+- module.crop_right=0
+- module.num_layers=5
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=1
+- +trainer.limit_train_batches=20
+- +trainer.limit_val_batches=5
+- +trainer.limit_test_batches=5

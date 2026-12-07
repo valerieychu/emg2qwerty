@@ -1,0 +1,8 @@
+- user=single_user
+- model=mamba_bi
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=1
+- +trainer.limit_train_batches=20
+- +trainer.limit_val_batches=5
+- +trainer.limit_test_batches=5

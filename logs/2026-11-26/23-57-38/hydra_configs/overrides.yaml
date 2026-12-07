@@ -1,0 +1,5 @@
+- user=single_user
+- model=custom_models
+- trainer.accelerator=cpu
+- trainer.max_epochs=1
+- num_workers=0

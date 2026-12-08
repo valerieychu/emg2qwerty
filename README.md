@@ -3,7 +3,7 @@
 
 - **Our Final Report: https://github.com/valerieychu/emg2qwerty/blob/main/247A_NNDL_Final_Report.pdf**
 - **Our Final Repo: https://github.com/yanapadte/247A_NN**
-- Valerie's Part: Mamba-2
+- Valerie's Part: Mamba-2 (this repo)
 
 ## Mamba-2 was made with:
 - `emg2qwerty/lightning.py` — the implementations of all custom models

@@ -1,7 +1,9 @@
 # UCLA ECE 247A Final Project
 ### Neural Networks and Deep Learning (Fall 2026)
 
-Valerie's Part: Mamba-2
+- **Our Final Report: https://github.com/valerieychu/emg2qwerty/blob/main/247A_NNDL_Final_Report.pdf**
+- **Our Final Repo: https://github.com/yanapadte/247A_NN**
+- Valerie's Part: Mamba-2
 
 ## Mamba-2 was made with:
 - `emg2qwerty/lightning.py` — the implementations of all custom models

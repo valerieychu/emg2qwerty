@@ -17,7 +17,7 @@ def main():
         "--sessions",
         type=int,
         nargs="+",
-        choices=[4, 8],
+        choices=[4, 8, 16],
         default=[4, 8],
     )
     args = parser.parse_args()
@@ -97,7 +97,7 @@ def main():
             "-m",
             "emg2qwerty.train",
             "model=mamba_bi",
-            f"user=single_user_{count}",
+            f"user=single_user_{count}" if count != 16 else "user=single_user",
             f"dataset.root={data_root}",
             "transforms=log_spectrogram",
             "decoder=ctc_greedy",
